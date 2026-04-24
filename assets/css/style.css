@@ -1,0 +1,660 @@
+/* =============================================================
+   Coleman Thank You — Shared design system
+   Aesthetic: Shenandoah / bluegrass / parchment / mason jar
+   ============================================================= */
+
+:root {
+  /* Colors */
+  --cream:        #F4EAD0;   /* parchment background */
+  --cream-deep:   #EADDB8;
+  --cream-warm:   #F8F1DE;
+  --walnut:       #3B2F1E;   /* primary ink */
+  --walnut-soft:  #5C4A33;
+  --amber:        #B8860B;   /* mason-jar amber */
+  --amber-deep:   #8C6310;
+  --amber-light:  #D4A547;
+  --moss:         #5C7A4A;   /* foliage green */
+  --moss-deep:    #3D5236;
+  --mist:         #8FA3A8;   /* blue-ridge haze */
+  --wax-red:      #8B2E1F;
+  --ink:          #2A2418;
+
+  /* Type scale */
+  --display: 'Playfair Display', 'EB Garamond', Georgia, serif;
+  --serif:   'EB Garamond', Georgia, serif;
+  --hand:    'Caveat', 'Homemade Apple', cursive;
+  --type:    'Special Elite', 'Courier New', monospace;
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+img, video, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+
+/* ---------- Body / parchment background ---------- */
+body {
+  font-family: var(--serif);
+  color: var(--ink);
+  background-color: var(--cream);
+  /* Linen noise texture as inline SVG */
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.23  0 0 0 0 0.18  0 0 0 0 0.12  0 0 0 0.08 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"),
+    radial-gradient(ellipse at 50% 30%, var(--cream-warm) 0%, var(--cream) 60%, var(--cream-deep) 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------- Page wrapper ---------- */
+.page {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 5vh 6vw 8vh;
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Mountain ridge decoration ---------- */
+.mountains {
+  width: 100%;
+  height: clamp(80px, 14vh, 160px);
+  display: block;
+  margin-bottom: 4vh;
+  opacity: 0.9;
+}
+
+/* ---------- Cover composition ---------- */
+.cover {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: clamp(0.8rem, 2vh, 1.4rem);
+  padding: 0 1rem;
+}
+
+.cover .pretitle {
+  font-family: var(--hand);
+  font-size: clamp(1.5rem, 3.5vw, 2.4rem);
+  color: var(--amber-deep);
+  letter-spacing: 0.02em;
+  margin: 0;
+  line-height: 1;
+  transform: rotate(-2deg);
+}
+
+.cover .title {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(4rem, 14vw, 9rem);
+  color: var(--walnut);
+  letter-spacing: -0.02em;
+  margin: 0;
+  line-height: 0.95;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.6);
+}
+
+.cover .subtitle {
+  font-family: var(--hand);
+  font-size: clamp(1.4rem, 3.2vw, 2.2rem);
+  color: var(--walnut-soft);
+  margin: 0;
+  font-style: italic;
+}
+
+/* ---------- Decorative divider with center ornament ---------- */
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 420px;
+  margin: 0.5rem auto;
+  gap: 1rem;
+  color: var(--amber-deep);
+}
+.divider::before, .divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--amber) 30%, var(--amber) 70%, transparent);
+}
+.divider svg { width: 28px; height: 28px; flex-shrink: 0; }
+
+/* ---------- Meta line ---------- */
+.cover .meta {
+  font-family: var(--type);
+  font-size: clamp(0.75rem, 1.4vw, 0.95rem);
+  color: var(--walnut-soft);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* ---------- "Open the Letter" button ---------- */
+.btn-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 2.5rem;
+  padding: 0.9rem 2rem;
+  font-family: var(--display);
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+  color: var(--cream-warm);
+  background: linear-gradient(180deg, var(--walnut-soft) 0%, var(--walnut) 100%);
+  border: 1px solid var(--walnut);
+  border-radius: 2px;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.3) inset,
+    0 6px 16px rgba(59,47,30,0.25);
+  transition: transform 120ms ease, box-shadow 120ms ease, background 200ms ease;
+}
+.btn-open:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.3) inset,
+    0 10px 22px rgba(59,47,30,0.35);
+  background: linear-gradient(180deg, var(--walnut) 0%, var(--ink) 100%);
+}
+.btn-open .arrow { transition: transform 200ms ease; }
+.btn-open:hover .arrow { transform: translateX(4px); }
+
+/* ---------- Signature corner ---------- */
+.sig-corner {
+  position: absolute;
+  bottom: 2vh;
+  right: 4vw;
+  font-family: var(--hand);
+  color: var(--walnut-soft);
+  font-size: 1.4rem;
+  transform: rotate(-3deg);
+  opacity: 0.85;
+}
+
+/* ---------- Postage stamp accent (top-right corner) ---------- */
+.stamp {
+  position: absolute;
+  top: 3vh;
+  right: 4vw;
+  width: 90px;
+  height: 110px;
+  background: var(--cream-warm);
+  border: 1px dashed var(--walnut-soft);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--type);
+  font-size: 0.65rem;
+  color: var(--walnut-soft);
+  text-align: center;
+  letter-spacing: 0.1em;
+  transform: rotate(4deg);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+.stamp .stamp-icon { font-size: 1.8rem; color: var(--amber-deep); margin-bottom: 4px; }
+.stamp .stamp-line { font-weight: bold; }
+
+/* ---------- Wax-seal style divider used inside pages ---------- */
+.wax-seal {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #B5412F 0%, var(--wax-red) 60%, #5C1B11 100%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--display);
+  color: var(--cream-warm);
+  font-size: 1.3rem;
+  font-weight: bold;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.25), inset 0 -2px 4px rgba(0,0,0,0.3);
+}
+
+/* ---------- Mobile tweaks ---------- */
+@media (max-width: 600px) {
+  .stamp { width: 70px; height: 86px; font-size: 0.55rem; }
+  .stamp .stamp-icon { font-size: 1.4rem; }
+  .sig-corner { font-size: 1.1rem; }
+}
+
+/* =============================================================
+   CHAPTER PAGES (Page 1, 2, 3)
+   ============================================================= */
+
+/* ---------- Navigation bar (top & bottom of chapter pages) ---------- */
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--type);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--walnut-soft);
+  padding: 0.4rem 0;
+  border-top: 1px dashed var(--walnut-soft);
+  border-bottom: 1px dashed var(--walnut-soft);
+  margin-bottom: 4vh;
+}
+.nav-bar.bottom { margin-top: 6vh; margin-bottom: 0; }
+.nav-bar a {
+  text-decoration: none;
+  color: var(--walnut);
+  border-bottom: 1px solid transparent;
+  transition: border-color 150ms ease, color 150ms ease;
+}
+.nav-bar a:hover { color: var(--amber-deep); border-color: var(--amber); }
+.nav-bar .center {
+  font-family: var(--display);
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  font-style: italic;
+  text-transform: none;
+}
+.nav-bar a.disabled {
+  pointer-events: none;
+  color: var(--walnut-soft);
+  opacity: 0.5;
+}
+
+/* ---------- Chapter header ---------- */
+.chapter-header {
+  text-align: center;
+  margin: 2vh 0 5vh;
+}
+.chapter-header .chapter-eyebrow {
+  font-family: var(--type);
+  font-size: 0.85rem;
+  letter-spacing: 0.4em;
+  color: var(--amber-deep);
+  text-transform: uppercase;
+  margin: 0 0 1rem;
+}
+.chapter-header .chapter-title {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  color: var(--walnut);
+  line-height: 1;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+.chapter-header .chapter-subtitle {
+  font-family: var(--hand);
+  font-size: clamp(1.2rem, 2.6vw, 1.8rem);
+  color: var(--walnut-soft);
+  margin: 1rem 0 0;
+  font-style: italic;
+}
+
+/* ---------- Vintage hero photo frame ---------- */
+.hero-photo {
+  margin: 0 auto 4vh;
+  padding: 14px 14px 60px;
+  background: var(--cream-warm);
+  border: 1px solid rgba(59,47,30,0.15);
+  box-shadow:
+    0 12px 30px rgba(59,47,30,0.18),
+    0 2px 4px rgba(59,47,30,0.08);
+  max-width: 760px;
+  position: relative;
+  transform: rotate(-0.4deg);
+}
+.hero-photo img { width: 100%; height: auto; }
+.hero-photo .caption {
+  position: absolute;
+  bottom: 14px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: var(--hand);
+  font-size: 1.35rem;
+  color: var(--walnut-soft);
+}
+
+/* ---------- Video frame ---------- */
+.video-card {
+  margin: 4vh auto;
+  max-width: 760px;
+  padding: 14px 14px 56px;
+  background: var(--cream-warm);
+  border: 1px solid rgba(59,47,30,0.15);
+  box-shadow: 0 12px 30px rgba(59,47,30,0.18);
+  position: relative;
+  transform: rotate(0.5deg);
+}
+.video-card video {
+  width: 100%;
+  height: auto;
+  background: black;
+  display: block;
+}
+.video-card .caption {
+  position: absolute;
+  bottom: 12px;
+  left: 0; right: 0;
+  text-align: center;
+  font-family: var(--hand);
+  font-size: 1.35rem;
+  color: var(--walnut-soft);
+}
+
+/* ---------- Section divider with ornament ---------- */
+.section-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 5vh auto 4vh;
+  gap: 1.2rem;
+  color: var(--amber-deep);
+  max-width: 500px;
+}
+.section-divider::before, .section-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--amber) 40%, var(--amber) 60%, transparent);
+}
+.section-divider .ornament {
+  font-family: var(--display);
+  font-size: 1.4rem;
+  letter-spacing: 0.4em;
+  color: var(--amber-deep);
+}
+
+/* ---------- Section heading ---------- */
+.section-heading {
+  text-align: center;
+  font-family: var(--display);
+  font-weight: 700;
+  font-style: italic;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  color: var(--walnut);
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.01em;
+}
+.section-lede {
+  text-align: center;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  color: var(--walnut-soft);
+  max-width: 640px;
+  margin: 0 auto 4vh;
+  line-height: 1.6;
+}
+
+/* ---------- Reveal cards grid ---------- */
+.reveal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.4rem;
+  margin: 3vh auto;
+}
+
+/* ---------- Reveal card ---------- */
+.reveal-card {
+  background: var(--cream-warm);
+  border: 1px solid rgba(59,47,30,0.18);
+  box-shadow: 0 4px 14px rgba(59,47,30,0.12);
+  border-radius: 3px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: box-shadow 220ms ease, transform 220ms ease;
+}
+.reveal-card:hover {
+  box-shadow: 0 8px 24px rgba(59,47,30,0.2);
+  transform: translateY(-2px);
+}
+.reveal-card::before {
+  /* Subtle paper edge gradient */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.4) 0%, transparent 8%),
+    linear-gradient(0deg, rgba(59,47,30,0.04) 0%, transparent 6%);
+  pointer-events: none;
+}
+
+.reveal-trigger {
+  all: unset;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.4rem 1.5rem;
+  cursor: pointer;
+  text-align: center;
+  min-height: 180px;
+  position: relative;
+  z-index: 1;
+}
+.reveal-trigger:focus-visible {
+  outline: 2px dashed var(--amber-deep);
+  outline-offset: -8px;
+}
+.reveal-icon {
+  font-size: 2rem;
+  color: var(--amber-deep);
+  margin-bottom: 0.6rem;
+  display: block;
+}
+.reveal-title {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--walnut);
+  margin: 0 0 0.5rem;
+  line-height: 1.15;
+}
+.reveal-hint {
+  font-family: var(--hand);
+  font-size: 1rem;
+  color: var(--amber-deep);
+  font-style: italic;
+  letter-spacing: 0.02em;
+}
+.reveal-card[data-revealed="true"] .reveal-hint::after {
+  content: ' (open)';
+  opacity: 0.5;
+}
+
+/* Reveal body — collapsed by default, expands on reveal */
+.reveal-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 400ms ease;
+  border-top: 1px dashed var(--walnut-soft);
+  background: var(--cream);
+}
+.reveal-card[data-revealed="true"] .reveal-body {
+  max-height: 1200px;
+}
+.reveal-body-inner {
+  padding: 1.6rem 1.6rem 1.8rem;
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--ink);
+}
+.reveal-body-inner img {
+  width: 100%;
+  height: auto;
+  margin: 0 0 1.2rem;
+  border: 1px solid rgba(59,47,30,0.2);
+  box-shadow: 0 2px 8px rgba(59,47,30,0.12);
+}
+.reveal-body-inner p { margin: 0 0 1rem; }
+.reveal-body-inner p:last-child { margin-bottom: 0; }
+.reveal-body-inner .placeholder {
+  font-family: var(--hand);
+  font-size: 1.2rem;
+  color: var(--amber-deep);
+  text-align: center;
+  padding: 1rem;
+  border: 1px dashed var(--amber);
+  border-radius: 4px;
+  background: rgba(184,134,11,0.05);
+}
+
+/* ---------- Gallery inside reveal cards (and standalone) ---------- */
+.reveal-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 0 0 1.2rem;
+}
+.reveal-gallery img,
+.reveal-gallery video {
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(59,47,30,0.2);
+  box-shadow: 0 3px 10px rgba(59,47,30,0.18);
+  background: var(--cream);
+  display: block;
+}
+.reveal-gallery figure { margin: 0; }
+.reveal-gallery figcaption {
+  font-family: var(--hand);
+  font-size: 1rem;
+  color: var(--walnut-soft);
+  text-align: center;
+  margin-top: 0.4rem;
+}
+/* Single-column variant for fewer items / portrait orientation */
+.reveal-gallery.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+/* Belties-style: featured first photo, smaller grid below */
+.reveal-gallery.featured > :first-child {
+  grid-column: 1 / -1;
+}
+
+/* Carousel: horizontal swipe-through for photo galleries inside cards */
+.reveal-gallery.carousel {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  gap: 14px;
+  padding: 0.4rem 0.2rem 1rem;
+  margin: 0 0 1rem;
+  scroll-padding: 0.5rem;
+}
+.reveal-gallery.carousel figure {
+  flex: 0 0 auto;
+  width: min(88%, 360px);
+  scroll-snap-align: center;
+  margin: 0;
+}
+.reveal-gallery.carousel img,
+.reveal-gallery.carousel video {
+  width: 100%;
+  height: auto;
+  max-height: 56vh;
+  object-fit: contain;
+  background: var(--cream);
+}
+/* Custom scrollbar — thin, amber */
+.reveal-gallery.carousel::-webkit-scrollbar { height: 8px; }
+.reveal-gallery.carousel::-webkit-scrollbar-track {
+  background: var(--cream-deep);
+  border-radius: 4px;
+}
+.reveal-gallery.carousel::-webkit-scrollbar-thumb {
+  background: var(--amber-deep);
+  border-radius: 4px;
+}
+/* Subtle hint that there's more to swipe */
+.reveal-gallery.carousel::after {
+  content: '';
+  flex: 0 0 1rem;
+}
+
+/* ---------- Bonus gallery section (page-1 "more from the show") ---------- */
+.bonus-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 3vh auto 4vh;
+  max-width: 880px;
+}
+.bonus-gallery img,
+.bonus-gallery video {
+  width: 100%;
+  height: auto;
+  border: 8px solid var(--cream-warm);
+  box-shadow: 0 6px 16px rgba(59,47,30,0.18);
+  background: #000;
+  transform: rotate(0deg);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+.bonus-gallery img:nth-child(odd) { transform: rotate(-0.6deg); }
+.bonus-gallery img:nth-child(even) { transform: rotate(0.6deg); }
+.bonus-gallery img:hover,
+.bonus-gallery video:hover {
+  transform: rotate(0) scale(1.03);
+  box-shadow: 0 10px 24px rgba(59,47,30,0.25);
+}
+
+/* ---------- Letter (Page 3) ---------- */
+.letter {
+  max-width: 720px;
+  margin: 2vh auto 0;
+  padding: 4vh 6vw;
+  background: var(--cream-warm);
+  border: 1px solid rgba(59,47,30,0.18);
+  box-shadow: 0 14px 36px rgba(59,47,30,0.18);
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  line-height: 1.75;
+  color: var(--ink);
+  position: relative;
+}
+.letter .salutation {
+  font-family: var(--display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--walnut);
+  margin: 0 0 1.5rem;
+}
+.letter p {
+  margin: 0 0 1.2rem;
+  text-indent: 1.6rem;
+}
+.letter p.no-indent { text-indent: 0; }
+.letter .signoff {
+  margin-top: 2rem;
+  font-family: var(--hand);
+  font-size: 1.6rem;
+  color: var(--walnut);
+  text-align: right;
+}
+
+/* ---------- Mobile chapter tweaks ---------- */
+@media (max-width: 600px) {
+  .chapter-header { margin: 2vh 0 3vh; }
+  .hero-photo, .video-card { padding: 10px 10px 44px; }
+  .hero-photo .caption, .video-card .caption {
+    font-size: 1.1rem;
+    bottom: 10px;
+  }
+  .reveal-trigger { padding: 1.8rem 1rem; min-height: 140px; }
+  .reveal-title { font-size: 1.3rem; }
+}
